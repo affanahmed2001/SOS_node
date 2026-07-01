@@ -5,8 +5,8 @@ const secretKey = process.env.JWT_TOKEN;
 const authenticationToken = (req, res, next) => {
     const token = req.headers.token;
 
-    // console.log("TOKEN: ", token);
-    // console.log("Cookies: ", req.cookies)
+    console.log("TOKEN: ", token);
+    console.log("Cookies: ", req.cookies)
 
 
     if (!token) {
