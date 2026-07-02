@@ -10,7 +10,9 @@ const cookieParser = require("cookie-parser");
 const jwt = require("jsonwebtoken");
 secretKey = process.env.JWT_TOKEN;
 
-const allowedOrigins = ["https://sos.elloweb.com", "http://localhost:5173", "https://sos-react-one.vercel.app/"]
+const allowedOrigins = ["https://sos.elloweb.com",
+                        "http://localhost:5173",
+                        "https://sos-react-one.vercel.app"]
 
 var corsOptions = {
   origin: allowedOrigins,
