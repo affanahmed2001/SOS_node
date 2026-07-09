@@ -379,4 +379,46 @@ const logout = async (req, res) => {
   res.send("Logout");
 };
 
-module.exports = { getData, createData, getPdf, createCsv, exportCsv, updateData, getLead_id, login, logout }; 
+// Delete
+const DelLead = async (req,res) =>{
+    try {
+
+      const { id } = req.params;
+
+      if (!id) {
+      return res.status(400).json({ message: "Provide Lead ID" });
+    }
+
+    const lead = await executeQuery(`SELECT * FROM createlead WHERE lead_id = ?`,[id]);
+
+    if(lead.length === 0){
+      return res.send({
+        success:false,
+        message:"Data is not found with id..."
+      });
+    }
+
+    const result = await executeQuery(`DELETE from createlead WHERE lead_id = ?`,[id]);
+
+    if(result.affectedRows === 0){
+      return res.send({
+        success:false,
+        message:"Could not delete Data"
+      });
+    }
+
+
+      res.send({
+        success:true,
+        message:"Deleted.",
+      });
+    } catch (error) {
+      res.send({
+        success:false,
+        message:"something went wrong...",
+        error:error.message,
+      });
+    }
+}
+
+module.exports = { getData, createData, getPdf, createCsv, exportCsv, updateData, getLead_id, login, logout, DelLead }; 

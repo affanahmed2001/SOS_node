@@ -1,6 +1,6 @@
 const express = require("express");
 const { uploadpdf, uploadcsv } = require("../multer");
-const { getData, createData, getPdf, createCsv, exportCsv, updateData, getLead_id, login, logout } = require("../controller/logController");
+const { getData, createData, getPdf, createCsv, exportCsv, updateData, getLead_id, login, logout, DelLead } = require("../controller/logController");
 const { authenticationToken } = require("../utils");
 
 const router = express.Router();
@@ -32,7 +32,7 @@ router.put("/update/:lead_id", authenticationToken, uploadpdf.single("cv"), asyn
     updateData(req, res);
 });
 
-router.get("/data/:lead_id",  async (req, res) => {
+router.get("/data/:lead_id", authenticationToken,  async (req, res) => {
     getLead_id(req, res);
 });
 
@@ -42,6 +42,10 @@ router.post("/login", async (req, res) => {
 
 router.post("/logout", async (req, res) => {
     logout(req, res);
+});
+
+router.delete("/delete/:id",authenticationToken, async(req,res) => {
+    DelLead(req,res);
 });
 
 
